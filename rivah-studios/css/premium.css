@@ -1,0 +1,428 @@
+/* premium.css: blue premium layer. Loaded last; only polish (glass, gradients, glow). Palette lives in base.css. */
+:root{
+  --blue-1:#31487A;--blue-2:#31487A;--blue-3:#8FB3E2;--sky:#D9E1F1;--navy:#1E2E4F;--navy-2:#1E2E4F;
+  --grad-blue:linear-gradient(135deg,#31487A 0%,#31487A 55%,#8FB3E2 100%);
+  --glow:0 10px 30px rgba(49,72,122,.35),0 2px 8px rgba(49,72,122,.25);
+  --glass:rgba(255,255,255,.58);--glass-line:rgba(255,255,255,.75);
+}
+::selection{background:#31487A;color:#fff}
+body{background:var(--cream)}
+
+/* nav: frosted glass */
+nav.s{background:rgba(234,245,250,.9);backdrop-filter:saturate(180%) blur(18px);-webkit-backdrop-filter:saturate(180%) blur(18px);border-bottom:1px solid rgba(49,72,122,.14);box-shadow:0 8px 30px rgba(30,46,79,.06)}
+.links a:after{background:var(--grad-blue);height:2px;border-radius:2px}
+
+/* tag: gradient dash */
+.tag{color:var(--blue-2)}
+.tag:before{background:var(--grad-blue);height:2px;width:30px;border-radius:2px}
+.panel.dark .tag{color:var(--sky)}
+.panel.dark .tag:before{background:linear-gradient(90deg,var(--sky),#fff)}
+
+/* headings: gradient accent words on light sections */
+#main>section:not(.dark):not(.band) h1 em,
+#main>section:not(.dark):not(.band) h2 em,
+#home h1 .slot em{background:linear-gradient(100deg,#31487A 0%,#31487A 45%,#8FB3E2 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
+.panel.dark h2 em,.panel.dark .price{background:linear-gradient(100deg,#D9E1F1,#fff 70%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
+.band h2 em{color:#D9E1F1;-webkit-text-fill-color:#D9E1F1}
+
+/* buttons: gradient + glow, glass outline */
+.btn{background:var(--grad-blue);border-color:transparent;color:#fff;box-shadow:var(--glow);position:relative;overflow:hidden;transition:transform .3s,box-shadow .3s,filter .3s}
+.btn:hover{background:var(--grad-blue);border-color:transparent;transform:translateY(-3px);box-shadow:0 16px 40px rgba(49,72,122,.5),0 2px 10px rgba(49,72,122,.3);filter:brightness(1.06)}
+.btn:after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.45) 50%,transparent 65%);transform:translateX(-120%);transition:transform .8s}
+.btn:hover:after{transform:translateX(120%)}
+.btn.o{background:rgba(255,255,255,.45);color:var(--navy);border:1px solid rgba(49,72,122,.35);box-shadow:none;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.btn.o:hover{background:var(--grad-blue);color:#fff;border-color:transparent;box-shadow:var(--glow)}
+.panel.dark .btn.o{color:#fff;border-color:rgba(143,179,226,.5);background:rgba(255,255,255,.06)}
+.panel.dark .btn:hover{background:#fff;color:var(--navy)}
+.pills button{border-color:rgba(49,72,122,.35);color:var(--navy)}
+.pills button.on,.pills button:hover{background:var(--grad-blue);border-color:transparent;color:#fff;box-shadow:var(--glow)}
+
+/* cards: glass */
+.card,.rc,.case,input,select,textarea{background:var(--glass);border:1px solid var(--glass-line);backdrop-filter:blur(16px) saturate(160%);-webkit-backdrop-filter:blur(16px) saturate(160%);box-shadow:0 14px 40px rgba(30,46,79,.10),inset 0 1px 0 rgba(255,255,255,.9)}
+.sv .card:hover,.case:hover{border-color:rgba(49,72,122,.55);box-shadow:0 22px 50px rgba(49,72,122,.22),inset 0 1px 0 #fff}
+#selected .sw .card{background:var(--glass)!important;border:1px solid var(--glass-line)!important;box-shadow:0 14px 40px rgba(30,46,79,.10),inset 0 1px 0 rgba(255,255,255,.9)!important;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+#selected .sw .card:hover{box-shadow:0 22px 50px rgba(49,72,122,.22)!important}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--blue-1);box-shadow:0 0 0 6px rgba(49,72,122,.15)}
+.sv i{background:linear-gradient(135deg,rgba(49,72,122,.16),rgba(143,179,226,.10));color:var(--blue-2)}
+.sv .card:hover i{background:var(--grad-blue);color:#fff}
+
+/* full-width bands */
+#main>section.panel.dark:before{background:radial-gradient(ellipse 55% 80% at 88% 0%,rgba(143,179,226,.45),transparent 62%),linear-gradient(150deg,#1E2E4F 0%,#31487A 48%,#31487A 100%)}
+#main>section.band:before{background:radial-gradient(ellipse 55% 90% at 90% 0%,rgba(255,255,255,.30),transparent 60%),linear-gradient(120deg,#31487A 0%,#31487A 55%,#8FB3E2 100%)}
+.band .btn{background:#fff;color:var(--blue-2);border-color:transparent;box-shadow:0 12px 34px rgba(25,35,56,.35)}
+.band .btn:hover{background:#fff;color:var(--navy)}
+.steps4 div{border-bottom-color:rgba(143,179,226,.22)}
+.steps4 b{color:var(--sky)}
+.steps4 div:last-child p{color:var(--sky)}
+.steps4 div:hover p{color:#fff}
+
+/* founder chain + who rows */
+.chain span{border-color:rgba(49,72,122,.4);background:var(--glass);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.who .card h3{transition:color .3s}
+.who .card:hover h3{color:var(--blue-2)}
+#main .who .card a{color:var(--blue-1)}
+.who,.who .card{border-color:rgba(49,72,122,.18)}
+
+/* hero marquee + marquee: hairline glass strip */
+.hero-marquee{border-color:rgba(49,72,122,.22);background:rgba(255,255,255,.35);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.hero-marquee-group i{color:var(--blue-1)}
+.mq{border-color:rgba(49,72,122,.25)}
+
+/* stats / big numbers */
+.stats b,.rc b,.pr b{background:var(--grad-blue);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.panel.dark .rc b{background:linear-gradient(100deg,#D9E1F1,#fff);-webkit-background-clip:text;background-clip:text}
+.pb:after{background:var(--grad-blue)}
+.pr:after{background:var(--grad-blue)}
+
+/* footer */
+footer{background:radial-gradient(ellipse 60% 120% at 100% 0%,rgba(143,179,226,.35),transparent 60%),linear-gradient(170deg,#31487A,#1E2E4F);border-top:1px solid rgba(169,214,229,.25)}
+footer .ft-t{color:var(--sky)}
+footer a:hover{color:var(--sky)}
+
+/* whatsapp pill + cursor + loader */
+.wa{background:var(--grad-blue);box-shadow:0 14px 34px rgba(49,72,122,.5);border:1px solid rgba(255,255,255,.35)}
+#cur{background:var(--blue-1)}
+#cur.h{background:rgba(49,72,122,.25)}
+#ld{background:radial-gradient(circle at 50% 40%,#F2FAFD,#D9E1F1)}
+#lt:after{background:var(--grad-blue)}
+dialog{background:rgba(234,245,250,.94);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}
+dialog::backdrop{background:rgba(25,35,56,.55);backdrop-filter:blur(4px)}
+.case .rs{background:rgba(25,35,56,.92)}
+.fd .ph{box-shadow:0 0 70px rgba(49,72,122,.35)}
+:focus-visible{outline-color:var(--blue-1)}
+#home:after{background:linear-gradient(var(--blue-1),transparent)}
+/* ===== v2: refined palette. Pearl bg, ocean blues, champagne-gold accents ===== */
+:root{--gold:#8FB3E2;--gold-2:#D9E1F1;--hair:rgba(49,72,122,.14)}
+.tag:before{background:linear-gradient(90deg,var(--gold),var(--gold-2))}
+.links a:after{background:linear-gradient(90deg,var(--gold),var(--gold-2))}
+.panel.dark .tag{color:var(--gold-2)}
+.panel.dark .tag:before{background:linear-gradient(90deg,var(--gold),var(--gold-2))}
+.steps4 b{color:var(--gold-2)}
+.steps4 div:last-child p{color:var(--gold-2)}
+.band h2 em{color:#D9E1F1;-webkit-text-fill-color:#D9E1F1}
+.btn{box-shadow:var(--glow),inset 0 1px 0 rgba(255,255,255,.28)}
+#main>section.panel.dark:before{background:radial-gradient(ellipse 50% 70% at 88% 0%,rgba(143,179,226,.42),transparent 62%),radial-gradient(ellipse 40% 60% at 4% 100%,rgba(143,179,226,.14),transparent 60%),linear-gradient(155deg,#192338 0%,#31487A 52%,#31487A 100%)}
+#main>section.band:before{background:radial-gradient(ellipse 55% 90% at 92% 0%,rgba(255,255,255,.26),transparent 60%),radial-gradient(ellipse 35% 80% at 0% 100%,rgba(143,179,226,.16),transparent 60%),linear-gradient(120deg,#31487A 0%,#31487A 55%,#8FB3E2 100%)}
+footer{background:radial-gradient(ellipse 55% 110% at 100% 0%,rgba(143,179,226,.30),transparent 60%),radial-gradient(ellipse 35% 80% at 0% 100%,rgba(143,179,226,.12),transparent 60%),linear-gradient(170deg,#31487A,#192338);border-top:1px solid rgba(217,225,241,.28)}
+footer .ft-t{color:var(--gold-2)}
+footer a:hover{color:var(--gold-2)}
+.card,.rc,.case{background:rgba(255,255,255,.66);border:1px solid rgba(255,255,255,.85)}
+.who,.who .card,.mq,.hero-marquee,.chain span{border-color:var(--hair)}
+.sv i{background:linear-gradient(135deg,rgba(49,72,122,.14),rgba(143,179,226,.16))}
+.wa{border:1px solid rgba(217,225,241,.55)}
+/* ===== v3: navy palette bands + footer ===== */
+#main>section.panel.dark:before{background:radial-gradient(ellipse 50% 70% at 88% 0%,rgba(143,179,226,.45),transparent 62%),radial-gradient(ellipse 40% 60% at 4% 100%,rgba(143,179,226,.14),transparent 60%),linear-gradient(155deg,#192338 0%,#1E2E4F 55%,#31487A 100%)}
+#main>section.band:before{background:radial-gradient(ellipse 55% 90% at 92% 0%,rgba(217,225,241,.30),transparent 60%),radial-gradient(ellipse 35% 80% at 0% 100%,rgba(143,179,226,.16),transparent 60%),linear-gradient(120deg,#1E2E4F 0%,#31487A 50%,#8FB3E2 100%)}
+footer{background:radial-gradient(ellipse 55% 110% at 100% 0%,rgba(143,179,226,.35),transparent 60%),radial-gradient(ellipse 35% 80% at 0% 100%,rgba(143,179,226,.12),transparent 60%),linear-gradient(170deg,#1E2E4F,#192338);border-top:1px solid rgba(217,225,241,.28)}
+
+/* ===== v4: palette (Oxford 192338, Space cadet 1E2E4F, YInMn 31487A, Jordy 8FB3E2, Lavender D9E1F1) + dark texture =====
+   Every dark surface uses assets/textures/dark-navy-tile.png. The river (css canvas + js/river) is untouched. */
+:root{--dark-tex:url("../assets/textures/dark-navy-tile.png");--dark-base:#0A1A34;
+--grad-blue:linear-gradient(135deg,#1E2E4F 0%,#31487A 55%,#8FB3E2 100%)}
+#main>section.panel.dark:before,
+#main>section.band:before,
+footer{background-color:var(--dark-base);background-image:var(--dark-tex);background-size:500px auto;background-repeat:repeat;background-position:center top}
+#main>section.band:before{box-shadow:inset 0 0 0 100vmax rgba(49,72,122,.18)}
+footer{border-top:1px solid rgba(143,179,226,.28)}
+.case .rs{background-color:var(--dark-base);background-image:var(--dark-tex);background-size:500px auto;opacity:0}
+.case:hover .rs,.case:focus-visible .rs{opacity:.96}
+.panel.dark{background-color:var(--dark-base);background-image:var(--dark-tex);background-size:500px auto}
+.band{background-color:var(--dark-base);background-image:var(--dark-tex);background-size:500px auto}
+.band .btn,.band .btn:hover{color:#192338}
+
+/* ===== v5: premium type + textured dark buttons =====
+   Serif display (Cormorant Garamond) for headings and big numerals; Manrope stays for small labels/nav, DM Sans for body. */
+h1,h2,h3,.price,.stats b,.rc b,.pr b,.kp b,.sw .card b,.fl b,.fs b,.rs b,.pull,.cr .im,summary{font-family:var(--font-serif)}
+h1,h2{font-weight:600;letter-spacing:.035em;line-height:1.05}
+h1{font-size:clamp(2.3rem,5.6vw,4.4rem)}
+h2{font-size:clamp(1.8rem,4vw,2.9rem)}
+h3{font-weight:700;font-size:1.2rem;letter-spacing:.05em}
+h1 em,h2 em{font-style:italic;font-weight:600;letter-spacing:.02em}
+.price{font-weight:600;letter-spacing:.03em}
+.stats b,.rc b,.pr b,.kp b,.sw .card b,.fl b,.fs b{font-weight:700}
+body{font-weight:400;letter-spacing:.005em}
+.btn{letter-spacing:.04em;font-weight:500}
+
+/* dark buttons use the same dark texture as the dark sections */
+.btn,.btn:hover,.pills button.on,.pills button:hover,.btn.o:hover,.wa{
+  background-color:var(--dark-base);
+  background-image:linear-gradient(135deg,rgba(49,72,122,.40),rgba(49,72,122,0) 62%),var(--dark-tex);
+  background-size:auto,500px auto;background-repeat:no-repeat,repeat;
+  border:1px solid rgba(143,179,226,.40);color:#fff}
+.btn:hover,.btn.o:hover,.pills button:hover{filter:brightness(1.18);transform:translateY(-3px)}
+.panel.dark .btn.o:hover{background-color:var(--dark-base);color:#fff}
+.band .btn,.band .btn:hover{background:#fff;border-color:transparent;color:#192338;filter:none}
+.panel.dark .btn:hover{background:#fff;border-color:#fff;color:#192338;filter:none}
+#home h1{font-size:clamp(2.4rem,6.6vw,5.2rem);max-width:15ch;line-height:1;letter-spacing:.03em}
+@media (max-width:700px){#home h1{font-size:clamp(2.2rem,11vw,3.4rem);max-width:none}}
+
+/* founder chain: the lit chip uses the dark texture too */
+@keyframes lit{
+  0%,15%{background-color:var(--dark-base);background-image:var(--dark-tex);background-size:500px auto;color:#fff;border-color:rgba(143,179,226,.5)}
+  25%,100%{background-color:transparent;background-image:none;color:var(--ink);border-color:var(--hair)}
+}
+/* word-reveal wrappers (.w) clip italic overhang: give them room */
+.w{padding-right:.16em;margin-right:-.16em}
+
+/* ===== v6: light version of the same texture (grain) behind the river + header; bigger nav type ===== */
+:root{--light-tex:url("../assets/textures/light-grain.png")}
+body::after{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background-image:var(--light-tex);background-size:500px auto;background-repeat:repeat;opacity:.8}
+nav,nav.s{background-image:url("../assets/textures/light-grain-nav.png");background-size:500px auto;background-repeat:repeat}
+.links{gap:2rem}
+.links a{font-size:.88rem;letter-spacing:.16em}
+.nc{font-size:1rem}
+@media (max-width:1100px){.links{gap:1.4rem}.links a{font-size:.8rem;letter-spacing:.14em}}
+
+/* lining numerals for the serif, and no tint seam between dark blocks */
+h1,h2,h3,.price,.stats b,.rc b,.pr b,.kp b,.sw .card b,.fl b,.fs b,.rs b,.pull{font-variant-numeric:lining-nums;font-feature-settings:"lnum" 1}
+#main>section.band:before{box-shadow:none}
+
+/* ===== v7: river-teal accent (sampled from the river shader) so UI and river read as one palette ===== */
+:root{--teal:#12736E;--teal-l:#66A399;--teal-xl:#8CCBC0}
+
+/* tags, nav underline */
+.tag:before,.links a:after{background:linear-gradient(90deg,var(--teal),var(--teal-l))}
+.panel.dark .tag:before{background:linear-gradient(90deg,var(--teal-l),var(--teal-xl))}
+.panel.dark .tag,.steps4 b,.steps4 div:last-child p{color:var(--teal-xl)}
+
+/* italic highlight words */
+#main>section:not(.dark):not(.band) h1 em,
+#main>section:not(.dark):not(.band) h2 em,
+#home h1 .slot em{background:linear-gradient(100deg,#31487A 0%,#12736E 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
+.panel.dark h2 em,.panel.dark .price,.panel.dark .rc b{background:linear-gradient(100deg,#8CCBC0,#fff 75%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.band h2 em{color:var(--teal-xl);-webkit-text-fill-color:var(--teal-xl)}
+
+/* soft river glow in dark blocks (texture stays underneath) */
+#main>section.panel.dark:before,#main>section.band:before,footer{
+  background-image:radial-gradient(ellipse 45% 75% at 94% 0%,rgba(18,115,110,.30),transparent 68%),var(--dark-tex);
+  background-size:auto,500px auto;background-repeat:no-repeat,repeat}
+
+/* dark buttons + footer links pick up the teal edge */
+.btn,.btn:hover,.pills button.on,.pills button:hover,.btn.o:hover,.wa{border-color:rgba(102,163,153,.5)}
+footer .ft-t,footer a:hover{color:var(--teal-xl)}
+
+/* ===== v8: lighter haze behind text, stronger + more readable type ===== */
+:root{--ink2:rgba(25,35,56,.94)}
+
+/* less whitish haze (was .9 / .55) */
+#main>section.panel:not(.dark):not(.band):before{
+  background:radial-gradient(ellipse 58% 50% at 30% 50%,rgba(234,245,250,.42),rgba(234,245,250,.18) 55%,transparent 80%)}
+
+/* stronger type on light sections; a tight light halo keeps text legible over the river without a visible haze */
+#main>section:not(.dark):not(.band) :is(h1,h2,h3){font-weight:700;color:#192338}
+#main>section:not(.dark):not(.band) :is(h1,h2,h3,p,li,.tag,.cp){text-shadow:0 0 16px rgba(234,245,250,.9),0 0 3px rgba(234,245,250,.7)}
+#main>section:not(.dark):not(.band) :is(p,li,.cp){color:#192338;font-weight:500}
+#main>section:not(.dark):not(.band) .tag{color:#1E2E4F;font-weight:700}
+#main>section:not(.dark):not(.band) em{text-shadow:none}
+.links a{color:#192338;font-weight:600}
+.btn.o{color:#192338;font-weight:600}
+
+/* chips + copy stay readable where they cross the river */
+.chain span{background-color:rgba(234,245,250,.86);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);font-weight:600}
+@keyframes lit{
+  0%,15%{background-color:var(--dark-base);background-image:var(--dark-tex);background-size:500px auto;color:#fff;border-color:rgba(102,163,153,.55)}
+  25%,100%{background-color:rgba(234,245,250,.86);background-image:none;color:#192338;border-color:rgba(25,35,56,.28)}
+}
+#main>section:not(.dark):not(.band) :is(p,.cp){text-shadow:0 0 18px rgba(234,245,250,1),0 0 8px rgba(234,245,250,.9),0 0 2px rgba(234,245,250,.8)}
+
+/* ===== v9: clean light-blue header (no dark specks), slightly calmer page grain ===== */
+nav,nav.s{
+  background-image:linear-gradient(180deg,rgba(196,214,240,.9),rgba(212,226,245,.78));
+  background-size:auto;background-repeat:no-repeat;
+  -webkit-backdrop-filter:saturate(160%) blur(14px);backdrop-filter:saturate(160%) blur(14px);
+  border-bottom:1px solid rgba(49,72,122,.16);
+  box-shadow:0 8px 28px rgba(30,46,79,.07)}
+body::after{opacity:.6}
+
+/* ===== v10: "Ready to grow" band: same light look as the rest of the home page (river shows through), dark blue text and button ===== */
+/* services / work: it is a card, so it keeps the light card background of the other panels */
+.band{background-color:rgba(234,245,250,.93);background-image:none;box-shadow:0 20px 50px rgba(30,46,79,.09)}
+/* home: no solid background, only the soft light haze the other light sections use, so the river runs behind it */
+#main>section.band:before{background-color:transparent;background-image:radial-gradient(ellipse 58% 50% at 30% 50%,rgba(234,245,250,.42),rgba(234,245,250,.18) 55%,transparent 80%);background-size:auto;background-repeat:no-repeat;box-shadow:none}
+.band h2,#main>section.band h2{color:#192338;text-shadow:0 0 16px rgba(234,245,250,.9),0 0 3px rgba(234,245,250,.7)}
+.band h2 em,#main>section.band h2 em{background:linear-gradient(100deg,#1E2E4F 0%,#31487A 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;text-shadow:none;padding-right:.16em;margin-right:-.16em}
+.band p,#main>section.band p{color:#192338;font-weight:500;text-shadow:0 0 18px rgba(234,245,250,1),0 0 8px rgba(234,245,250,.9),0 0 2px rgba(234,245,250,.8)}
+.band .btn,.band .btn:hover{background-color:var(--dark-base);background-image:linear-gradient(135deg,rgba(49,72,122,.40),rgba(49,72,122,0) 62%),var(--dark-tex);background-size:auto,500px auto;background-repeat:no-repeat,repeat;border:1px solid rgba(143,179,226,.40);color:#fff;box-shadow:var(--glow)}
+.band .btn:hover{filter:brightness(1.18)}
+
+/* ===== v11: featured cards (Work page): readable titles over the images ===== */
+/* a global heading rule made these titles dark navy on dark photos; they are light again, a little bolder, with a soft dark glow */
+#main>section .fc .fh.has-img h3{color:#F4FAFD;font-weight:700;font-size:1.32rem;letter-spacing:.06em;-webkit-text-stroke:.6px #F4FAFD;text-shadow:0 2px 14px rgba(1,20,40,.85),0 1px 3px rgba(1,20,40,.7)}
+#main>section .fc .fh.has-img small{color:#EAF5FA;opacity:1;font-weight:600;text-shadow:0 1px 10px rgba(1,20,40,.9),0 0 2px rgba(1,20,40,.6)}
+#main>section .fc .fh.has-img em{color:#EAF5FA;opacity:1;font-weight:500;text-shadow:0 1px 10px rgba(1,20,40,.9),0 0 2px rgba(1,20,40,.6)}
+/* soft scrim at the bottom of the photo so the text always has contrast, the top of the photo stays clear */
+#main>section .fc .fh.has-img:after{content:"";position:absolute;left:0;right:0;bottom:0;height:78%;background:linear-gradient(rgba(1,20,40,0),rgba(1,20,40,.6));z-index:1;pointer-events:none}
+
+/* ===== v12: text visibility pass (measured on every page, desktop + mobile) ===== */
+/* 1. light mint on dark sections was only ~3:1 on the lighter part of the gradient; now clearly readable */
+:root{--teal-xl:#B7E6DC}
+
+/* 2. featured cards: stronger dark scrim + glow so titles stay readable even on the brightest photos (Uday Land, Government) */
+#main>section .fc .fh.has-img:after{height:88%;background:linear-gradient(rgba(1,20,40,0),rgba(1,20,40,.5) 45%,rgba(1,20,40,.78))}
+#main>section .fc .fh.has-img h3{text-shadow:0 2px 16px rgba(1,20,40,.95),0 1px 3px rgba(1,20,40,.85)}
+
+/* 3. tablets and phones: the river is wider than the text column, so dark text can land on dark water */
+@media (max-width:900px){
+  /* big headings: tight but strong light glow; gradient words get a glow through drop-shadow (text-shadow does not work on clipped text) */
+  #main>section:not(.dark):not(.band) :is(h1,h2){text-shadow:0 0 14px rgba(234,245,250,1),0 0 6px rgba(234,245,250,.95),0 0 2px rgba(234,245,250,.9)}
+  #main>section:not(.dark):not(.band) :is(h1,h2) em{filter:drop-shadow(0 0 8px rgba(234,245,250,.95)) drop-shadow(0 0 3px rgba(234,245,250,.9))}
+}
+@media (max-width:700px){
+  /* small copy and tags get a soft frosted backing, same light colour as the page, so the river never fights the text */
+  /* home page only: there the text sits straight on the river. Work / Services text already sits on solid cards */
+  body:has(.hero) .hero .tag,body:has(.hero) .hero p,body:has(.hero) .band p,
+  body:has(.hero) #main>section.panel:not(.dark):not(.band)>p,
+  body:has(.hero) #main>section.panel:not(.dark):not(.band)>.tag{background:rgba(234,245,250,.7);box-shadow:0 0 0 .45rem rgba(234,245,250,.7);border-radius:.5rem;width:fit-content;max-width:calc(100% - .9rem)}
+}
+
+/* ===== v13: hero headline "Make your brand flow into sales." + flowing wave underline + status pill ===== */
+.hero-pill{display:inline-flex;align-items:center;gap:.6rem;margin-bottom:1.5rem;padding:.5rem 1rem .5rem .8rem;border-radius:999px;font:600 .74rem var(--font-display);letter-spacing:.16em;text-transform:uppercase;color:#1E2E4F;background:rgba(234,245,250,.82);border:1px solid rgba(49,72,122,.22);box-shadow:0 6px 22px rgba(30,46,79,.10);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.hero-pill i{width:.55rem;height:.55rem;border-radius:50%;background:#31487A;box-shadow:0 0 0 0 rgba(49,72,122,.5);animation:pillPulse 2.4s ease-out infinite}
+@keyframes pillPulse{0%{box-shadow:0 0 0 0 rgba(49,72,122,.5)}80%,100%{box-shadow:0 0 0 .7rem rgba(49,72,122,0)}}
+
+#home h1{max-width:15ch;line-height:1.0;letter-spacing:.012em;text-shadow:0 0 22px rgba(234,245,250,.95),0 0 6px rgba(234,245,250,.8)}
+#home h1 .slot{height:1.06em;margin-top:.04em}
+#home h1 .slot em{background:linear-gradient(100deg,#1E2E4F 0%,#31487A 28%,#5F95D6 52%,#31487A 76%,#1E2E4F 100%);background-size:240% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;font-style:italic;text-shadow:none;animation:waterShine 5.5s linear infinite;filter:drop-shadow(0 0 10px rgba(234,245,250,.9))}
+@keyframes waterShine{to{background-position:-240% 0}}
+
+/* a little wave under the headline that keeps flowing */
+#home h1:after{content:"";display:block;width:min(100%,7.2ch);height:.2em;margin-top:.1em;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 12' preserveAspectRatio='none'%3E%3Cpath d='M0 6 Q15 -1 30 6 T60 6' fill='none' stroke='%2331487A' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E") repeat-x 0 50%/2.6em 100%;animation:flowLine 5s linear infinite}
+@keyframes flowLine{to{background-position-x:-2.6em}}
+
+#home p .hero-note{display:block;margin-top:.7rem;font:600 .78em var(--font-display);letter-spacing:.14em;text-transform:uppercase;color:#31487A}
+@media (max-width:700px){#home h1{max-width:none}.hero-pill{font-size:.64rem;letter-spacing:.12em}}
+@media (prefers-reduced-motion:reduce){.hero-pill i,#home h1 .slot em,#home h1:after{animation:none}}
+
+/* ===== v14: see-through header on ALL sizes (phone, tablet, laptop): no blue bar, bigger clearer menu icon ===== */
+nav,nav.s{
+  background:rgba(234,245,250,.18);background-image:none;
+  -webkit-backdrop-filter:blur(10px) saturate(140%);backdrop-filter:blur(10px) saturate(140%);
+  border-bottom:0;box-shadow:none}
+nav.s{background:rgba(234,245,250,.30)}
+.links a{color:#192338;font-weight:600}
+.bg{width:48px;height:48px;font-size:1.6rem;line-height:1;font-weight:700;color:#192338;
+  background:rgba(234,245,250,.78);border:1.5px solid #192338;
+  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+  box-shadow:0 4px 14px rgba(25,35,56,.18)}
+
+/* ===== v7: hero lede in Fraunces + terracotta (#C87654) grain-textured line; work sections on home ===== */
+:root{--clay:#C87654;--clay-d:#A65A3C}
+#home p.hero-lede{font:italic 300 clamp(1.2rem,2.3vw,1.6rem)/1.45 "Fraunces",Georgia,serif;font-variation-settings:"opsz" 72;letter-spacing:.005em;color:#192338;max-width:32rem}
+#home p.hero-lede .hero-note{display:block;margin-top:.8rem;font:italic 300 1em/1.45 "Fraunces",Georgia,serif;font-variation-settings:"opsz" 72;letter-spacing:.005em;text-transform:none;color:#A65A3C;background:none;-webkit-text-fill-color:#A65A3C;filter:none}
+.hero-pill i{background:var(--clay);animation-name:pillPulseClay}
+@keyframes pillPulseClay{0%{box-shadow:0 0 0 0 rgba(200,118,84,.55)}80%,100%{box-shadow:0 0 0 .7rem rgba(200,118,84,0)}}
+#main>#selected,#main>#creators,#main>#reels{scroll-margin-top:80px}
+
+/* ===== v8: terracotta (#C87654) + texture on Services and Contact, so they are not plain blue =====
+   assets/textures/terracotta-tile.png is the same grain as dark-navy-tile.png, recoloured from #C87654. */
+:root{--clay-tex:url("../assets/textures/terracotta-tile.png");--clay-base:#A85A3C}
+:is(.pg-services,.pg-contact) .btn,:is(.pg-services,.pg-contact) .btn:hover,
+:is(.pg-services,.pg-contact) .pills button.on,:is(.pg-services,.pg-contact) .pills button:hover,
+:is(.pg-services,.pg-contact) .btn.o:hover{
+  background-color:var(--clay-base);
+  background-image:linear-gradient(135deg,rgba(200,118,84,.45),rgba(200,118,84,0) 62%),var(--clay-tex);
+  background-size:auto,500px auto;background-repeat:no-repeat,repeat;
+  border-color:rgba(200,118,84,.6);color:#fff}
+:is(.pg-services,.pg-contact) .btn.o{border-color:var(--clay);color:#7A3A22}
+/* light-section accents */
+:is(.pg-services,.pg-contact) .tag:before{background:linear-gradient(90deg,var(--clay-d),var(--clay))}
+:is(.pg-services,.pg-contact) #main>section:not(.dark):not(.band) h1 em,
+:is(.pg-services,.pg-contact) #main>section:not(.dark):not(.band) h2 em{
+  background-color:var(--clay);background-image:linear-gradient(100deg,var(--clay-d),var(--clay) 60%,#D9906F),var(--clay-tex);
+  background-size:100% 100%,260px auto;background-blend-mode:multiply;
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
+.pg-services .wd .card .q{color:var(--clay-d);border-left-color:var(--clay)}
+.pg-services .chips span:hover{border-color:var(--clay);color:var(--clay-d)}
+.pg-services .sv i{color:var(--clay-d);background:rgba(200,118,84,.12)}
+.pg-services .sv .card:hover{border-color:var(--clay)}
+.pg-services .sv .card:hover i{background-color:var(--clay-base);background-image:var(--clay-tex);background-size:300px auto;color:#fff}
+.pg-services .pr:after{background:var(--clay)}
+.pg-services .pr b{color:var(--clay-d)}
+/* the dark pricing block becomes the textured terracotta block */
+.pg-services .panel.dark{background-color:var(--clay-base);
+  background-image:radial-gradient(ellipse 45% 75% at 94% 0%,rgba(255,214,190,.22),transparent 68%),var(--clay-tex);
+  background-size:auto,500px auto;background-repeat:no-repeat,repeat}
+.pg-services .panel.dark .tag{color:#FBE3D6}
+.pg-services .panel.dark .tag:before{background:#FBE3D6}
+.pg-services .panel.dark h2 em,.pg-services .panel.dark .price{background:linear-gradient(100deg,#FFE7DA,#fff 75%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.pg-services .panel.dark .btn{background:#fff;border-color:#fff;color:#7A3A22}
+.pg-services .panel.dark .btn.o{background:transparent;border-color:rgba(255,255,255,.75);color:#fff}
+.pg-services .panel.dark .btn:hover,.pg-services .panel.dark .btn.o:hover{background:#fff;border-color:#fff;color:#7A3A22;filter:none}
+/* contact form + info */
+.pg-contact input:focus,.pg-contact select:focus,.pg-contact textarea:focus{outline-color:var(--clay)}
+.pg-contact .info a,.pg-contact #ok{color:var(--clay-d)}
+.pg-contact .info a{border-left:2px solid var(--clay);padding-left:.7rem}
+.pg-contact summary:after{color:var(--clay-d)}
+
+/* ===== v9: terracotta stays, texture removed: plain flat #C87654 everywhere it is used ===== */
+:is(.pg-services,.pg-contact) .btn,:is(.pg-services,.pg-contact) .btn:hover,
+:is(.pg-services,.pg-contact) .pills button.on,:is(.pg-services,.pg-contact) .pills button:hover,
+:is(.pg-services,.pg-contact) .btn.o:hover{background:#C87654;border-color:#C87654;color:#fff}
+:is(.pg-services,.pg-contact) #main>section:not(.dark):not(.band) h1 em,
+:is(.pg-services,.pg-contact) #main>section:not(.dark):not(.band) h2 em{background:none;-webkit-text-fill-color:#C87654;color:#C87654}
+:is(.pg-services,.pg-contact) .tag:before{background:#C87654}
+.pg-services .sv .card:hover i{background:#C87654;color:#fff}
+.pg-services .panel.dark{background:#C87654}
+.pg-services .panel.dark h2 em,.pg-services .panel.dark .price{background:none;-webkit-text-fill-color:#fff;color:#fff}
+.pg-services .panel.dark .btn{background:#fff;border-color:#fff;color:#7A3A22}
+.pg-services .panel.dark .btn.o{background:transparent;border-color:rgba(255,255,255,.8);color:#fff}
+.pg-services .panel.dark .btn:hover,.pg-services .panel.dark .btn.o:hover{background:#fff;border-color:#fff;color:#7A3A22}
+
+/* ===== v10: hero last line plain dark blue; section headings always readable over the river ===== */
+#home p.hero-lede .hero-note{color:#192338;-webkit-text-fill-color:#192338;background:none;filter:none}
+
+/* italic heading words: one solid colour (no gradient) so they can carry a light halo like the rest */
+#main>section:not(.dark):not(.band) h1 em,
+#main>section:not(.dark):not(.band) h2 em{background:none;-webkit-text-fill-color:#31487A;color:#31487A}
+:is(.pg-services,.pg-contact) #main>section:not(.dark):not(.band) h1 em,
+:is(.pg-services,.pg-contact) #main>section:not(.dark):not(.band) h2 em{-webkit-text-fill-color:#A65A3C;color:#A65A3C}
+
+/* tight, layered light halo: text stays crisp, the river behind it is pushed back */
+#main>section:not(.dark):not(.band) :is(h1,h2,h3,.tag,p,.lead,.cp),
+#main>section:not(.dark):not(.band) h1 em,
+#main>section:not(.dark):not(.band) h2 em{
+  text-shadow:0 0 1px #EAF5FA,0 0 3px #EAF5FA,0 0 8px rgba(234,245,250,.95),0 0 18px rgba(234,245,250,.85),0 0 32px rgba(234,245,250,.6)}
+#main>section:not(.dark):not(.band) .tag{color:#192338}
+
+/* phones and tablets: soft light wash behind each section's heading block */
+@media (max-width:900px){
+  #main>section.panel:not(.dark):not(.band):before{
+    background:radial-gradient(ellipse 95% 40% at 30% 12%,rgba(234,245,250,.82),rgba(234,245,250,.45) 60%,transparent 90%)!important}
+  #main>section:not(.dark):not(.band) h2{color:#192338}
+}
+
+/* ===== v11: the frosted text backing (was phones only) now on every screen size, home page ===== */
+body:has(.hero) .hero .tag,body:has(.hero) .hero p,body:has(.hero) .band p,
+body:has(.hero) #main>section.panel:not(.dark):not(.band)>p,
+body:has(.hero) #main>section.panel:not(.dark):not(.band)>.tag{
+  background:rgba(234,245,250,.7);box-shadow:0 0 0 .45rem rgba(234,245,250,.7);border-radius:.5rem;
+  width:fit-content;max-width:min(calc(100% - .9rem),34rem)}
+body:has(.hero) .hero .tag,body:has(.hero) #main>section.panel:not(.dark):not(.band)>.tag{max-width:calc(100% - .9rem)}
+
+/* ===== v12: three enquiry forms on Contact (Brand Growth / Real Estate / Personal Branding) ===== */
+.pg-contact .ftabs{margin:.4rem 0 1.6rem}
+.pg-contact .ftabs button{padding:.6rem 1.3rem}
+.pg-contact form.enq{padding:clamp(1.2rem,3vw,2.2rem);border-radius:26px;background:var(--glass);border:1px solid var(--glass-line);box-shadow:0 14px 40px rgba(30,46,79,.10),inset 0 1px 0 rgba(255,255,255,.9);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);gap:1rem 1.1rem}
+.pg-contact form.enq[hidden]{display:none}
+.lead-h{border-left:3px solid var(--clay);padding-left:1rem;margin-bottom:.6rem}
+.lead-h h3{font-size:clamp(1rem,2.2vw,1.3rem);letter-spacing:.06em;text-transform:none;color:var(--navy);margin-bottom:.5rem}
+.lead-h p{margin:0;max-width:68ch;color:var(--ink2);line-height:1.6}
+.fld{display:flex;flex-direction:column;gap:.4rem}
+.fld label{font-size:.86rem;font-weight:500;color:var(--navy)}
+.fld label span{color:var(--clay-d)}
+.enq .st{margin-left:1rem;font-size:.9rem}
+.enq .st.err{color:#A2381E}.enq .st.ok{color:#2E6B4F}
+
+/* ===== v12: reel slider controls (counter, progress line, arrows) ===== */
+.reel-ctl{display:flex;align-items:center;gap:1rem;margin:1.1rem 0 .4rem}
+.reel-ctl[hidden]{display:none}
+.rc-n{font:500 .8rem var(--font-display);letter-spacing:.18em;color:var(--ink2);min-width:4.6em}
+.rc-n b{color:var(--navy);font-weight:700}
+.rc-bar{flex:1;height:1px;background:rgba(49,72,122,.18);overflow:hidden}
+.rc-bar i{display:block;height:100%;background:var(--navy);transform-origin:left;transform:scaleX(.08);transition:transform .25s ease-out}
+.rc-b{width:44px;height:44px;border-radius:50%;border:1px solid rgba(49,72,122,.3);background:rgba(255,255,255,.55);color:var(--navy);display:grid;place-items:center;cursor:pointer;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);transition:background .3s,color .3s,border-color .3s,opacity .3s}
+.rc-b svg{width:18px;height:18px}
+.rc-p svg{transform:rotate(180deg)}
+.rc-b:hover:not(:disabled){background:var(--navy);border-color:var(--navy);color:#fff}
+.rc-b:disabled{opacity:.35;cursor:default}
+@media (max-width:700px){.rc-b{display:none}.reel-ctl{margin-top:.8rem}}
