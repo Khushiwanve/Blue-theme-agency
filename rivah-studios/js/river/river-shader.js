@@ -18,7 +18,7 @@ precision mediump float;
 #endif
 
 uniform vec2 R,ms;
-uniform float dpr,sy,t,H,Wd,N,mv,P;
+uniform float dpr,sy,t,H,Wd,N,mv;
 
 float hash(vec2 p){
     vec3 q=fract(vec3(p.xyx)*.1031);
@@ -75,11 +75,9 @@ vec2 vor(vec2 p){
     return vec2(sqrt(md),id);
 }
 
-/* Smooth S-shaped river path: one clean sine sweep, plus a very gentle low-frequency drift.
-   ORIGINAL sizes and shape. Only change: the bend length P (px) is a frozen uniform, not live page height,
-   so the river can no longer slide when the page height changes while scrolling. */
+/* Smooth S-shaped river path: one clean sine sweep, plus a very gentle low-frequency drift */
 float cx(float y){
-    float u=y/P;
+    float u=y/H*N;
     float A=Wd*(Wd<700. ? .26 : .27);
 
     return Wd*.58
@@ -89,7 +87,7 @@ float cx(float y){
 
 /* Responsive river width (bigger) */
 float hw(float y){
-    float u=y/P;
+    float u=y/H*N;
 
     float b=Wd<480.
         ? clamp(Wd*.17,84.,124.)
