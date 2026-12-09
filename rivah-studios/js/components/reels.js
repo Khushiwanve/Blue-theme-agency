@@ -20,7 +20,8 @@
     var stats = (r.likes || r.views) ? '<div class="st">' + (r.likes ? "<span>" + HEART + r.likes + "</span>" : "") + (r.views ? "<span>" + PLAY + r.views + "</span>" : "") + "</div>" : "";
     return '<div class="reel" style="--r:' + (r.ratio || "9/16") + '">' +
       '<div class="rm" style="' + bg + '">' + (r.poster ? "" : r.client) + "</div>" + video + sound +
-      '<a class="rl" href="' + r.instagram + '" target="_blank" rel="noopener" aria-label="Watch reel: ' + r.title + ' on Instagram">' +
+      /*'<a class="rl" href="' + r.instagram + '" target="_blank" rel="noopener" aria-label="Watch reel: ' + r.title + ' on Instagram">' + */
+      '<a class="rl"' + (r.instagram ? ' href="' + r.instagram + '" target="_blank" rel="noopener"' : "") + ' aria-label="Watch reel: ' + r.title + ' on Instagram">' +
       '<span class="ig">' + IG + '</span><span class="pl">' + PLAY + '</span><span class="bt"><b>' + r.title + "</b>" + stats + "</span></a></div>";
   }).join("");
 
