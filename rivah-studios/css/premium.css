@@ -116,8 +116,8 @@ footer a:hover{color:var(--gold-2)}
 footer{background:radial-gradient(ellipse 55% 110% at 100% 0%,rgba(143,179,226,.35),transparent 60%),radial-gradient(ellipse 35% 80% at 0% 100%,rgba(143,179,226,.12),transparent 60%),linear-gradient(170deg,#1E2E4F,#192338);border-top:1px solid rgba(217,225,241,.28)}
 
 /* ===== v4: palette (Oxford 192338, Space cadet 1E2E4F, YInMn 31487A, Jordy 8FB3E2, Lavender D9E1F1) + dark texture =====
-   Every dark surface uses assets/textures/dark-navy-tile.png. The river (css canvas + js/river) is untouched. */
-:root{--dark-tex:url("../assets/textures/dark-navy-tile.png");--dark-base:#0A1A34;
+   Every dark surface uses assets/textures/dark-navy-tile.webp. The river (css canvas + js/river) is untouched. */
+:root{--dark-tex:url("../assets/textures/dark-navy-tile.webp");--dark-base:#0A1A34;
 --grad-blue:linear-gradient(135deg,#1E2E4F 0%,#31487A 55%,#8FB3E2 100%)}
 #main>section.panel.dark:before,
 #main>section.band:before,
@@ -426,3 +426,18 @@ body:has(.hero) .hero .tag,body:has(.hero) #main>section.panel:not(.dark):not(.b
 .rc-b:hover:not(:disabled){background:var(--navy);border-color:var(--navy);color:#fff}
 .rc-b:disabled{opacity:.35;cursor:default}
 @media (max-width:700px){.rc-b{display:none}.reel-ctl{margin-top:.8rem}}
+
+/* ===== mobile performance (phones and tablets, up to 900px) =====
+   Blur behind glass panels, the full-screen grain overlay and blurred reveal animations are all very heavy for a phone GPU,
+   especially on top of the animated river. Panels get a more solid background instead, so text stays readable.
+   To bring any of these back on phones, delete just that line. */
+@media (max-width: 900px){
+  *,*::before,*::after{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+  :root{--glass:rgba(255,255,255,.88);--glass-line:rgba(255,255,255,.9)}
+  nav,nav.s{background:rgba(234,245,250,.95)}
+  .btn.o{background:rgba(255,255,255,.82)}
+  .hero-marquee{background:rgba(255,255,255,.8)}
+  .cr .in{background:rgba(20,34,60,.55)}
+  .rv{filter:none}
+  body::after{display:none}
+}
