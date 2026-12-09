@@ -1,5 +1,3 @@
-
-
 // /* components/featured.js: featured partner cards at the top of "Creators we grow". Content comes from data.js (featured).
 //    "View case study" opens a full dialog; the Instagram button opens the partner's Instagram. */
 // (function () {
@@ -134,7 +132,7 @@
       '<article class="fc">' +
         '<div class="' + cardClass + '" style="position:relative;overflow:hidden;">' +
           (image
-            ? '<img src="' + esc(image) + '" alt="' + esc(f.name) + '" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;">' +
+            ? '<img src="' + esc(image) + '" alt="' + esc(f.name) + '" loading="lazy" decoding="async" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;">' +
               '<div style="position:absolute;inset:0;background:linear-gradient(rgba(1,42,74,.2),rgba(1,42,74,.65));z-index:1;"></div>'
             : '') +
           '<div style="position:relative;z-index:2;">' +

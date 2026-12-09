@@ -28,7 +28,7 @@ window.RIVAH = {
 featured: [
   {
     id: "gov",
-    image: "assets/featured/gov.png",
+    image: "assets/featured/gov.webp",
     name: "Government & Institutional Media Management",
     industry: "Government PR, Strategic Communication & Large-Scale Media Production",
     role: "",
@@ -48,7 +48,7 @@ featured: [
   },
   {
     id: "cyber",
-    image: "assets/featured/sai-barkkat.png", ////
+    image: "assets/featured/sai-barkkat.webp", ////
     name: "Sai Barkkat (@saibarkkat)",
     industry: "Astrology & Spiritual Guidance",
     role: "Personal Branding & Organic Content Growth · 4 months",
@@ -74,7 +74,7 @@ featured: [
   },
   {
     id: "nyaay",
-    image: "assets/featured/nyaay.png",
+    image: "assets/featured/nyaay.webp",
     name: "Nyay Official",
     industry: "Personal Brand | Nagpur",
     role: "Personal Branding & Organic Content Strategy",
@@ -98,7 +98,7 @@ featured: [
   },
   {
     id: "uday",
-     image: "assets/featured/uday-land.png",////
+     image: "assets/featured/uday-land.webp",////
     name: "Uday Land Developers",
     industry: "Real Estate & Land Development",
     role: "Real Estate Media Production & Performance Marketing",
@@ -121,7 +121,7 @@ featured: [
   },
   {
     id: "shiv-kailasa",
-    image: "assets/featured/shiv-kailasa.png",
+    image: "assets/featured/shiv-kailasa.webp",
     name: "Shiv Kailasa MIHAN",
     industry: "Real Estate & Property Development",
     role: "Performance Marketing, Lead Generation & Sales",
@@ -153,8 +153,8 @@ featured: [
   },
   {
     id: "blue-sparrow",
-    image: "assets/featured/blue-sparrow.png",////
-    image: "assets/featured/blue-sparrow.png",
+    image: "assets/featured/blue-sparrow.webp",////
+    image: "assets/featured/blue-sparrow.webp",
     name: "Blue Sparrow Properties",
     industry: "Real Estate & Property Development",
     role: "Creative Media, Performance Marketing & Website Development",
@@ -186,7 +186,7 @@ featured: [
   },
   {
     id: "art",
-    image: "assets/featured/art-interiorz.png",
+    image: "assets/featured/art-interiorz.webp",
     name: "Art Interiorz",
     industry: "Interior Design & Architecture | Nagpur",
     role: "Digital Growth Partner",
@@ -218,10 +218,10 @@ featured: [
     { title: "The Mangaluru Kitchen", client: "The Mangaluru Kitchen", ratio: "16/9", video: "assets/reels/mangaluru-kitchen.mp4", poster: "assets/reels/mangaluru-kitchen.jpg", instagram: "https://www.instagram.com/reel/DTE0mZyD2LD/" },
     { title: "Skylight", client: "Skylight", ratio: "16/9", video: "assets/reels/skylight.mp4", poster: "assets/reels/skylight.jpg", instagram: "https://www.instagram.com/reel/DTW84tdCBuL/" },
     /*   add new*/  
-    { title: "Art-interiorz", client: "Client name", ratio: "9/16", video: "assets/reels/Art-interiorz.mp4", poster: "assets/reels/reel4.jpg", instagram: "https://www.instagram.com/reel/Dd6ep59TIC5/?jplx=MW5sNW50ZWw3cTB5cg==" },
-    { title: "shiv-kailasa", client: "Client name", ratio: "9/16", video: "assets/reels/shiv-kailasa.MOV", poster: "assets/reels/reel5.jpg", instagram: "https://www.instagram.com/reel/DeWP2PvyLr4/?hvrq=Mm5odjZlNnJnYjMx" },
-    { title: "The Nest", client: "Client name", ratio: "9/16", video: "assets/reels/The-nest.MOV", poster: "assets/reels/reel6.jpg", instagram: "https://www.instagram.com/reel/DfMJFBOOWUs/?jplx=MWU4eTlkYjJvcGJpbQ==" },
-    { title: "Design-edge", client: "Client name", ratio: "9/16", video: "assets/reels/Design-edge.MOV", poster: "assets/reels/reel6.jpg",  }
+    { title: "Art-interiorz", client: "Client name", ratio: "9/16", video: "assets/reels/art-interiorz.mp4", poster: "assets/reels/art-interiorz.jpg", instagram: "https://www.instagram.com/reel/Dd6ep59TIC5/?jplx=MW5sNW50ZWw3cTB5cg==" },
+    { title: "shiv-kailasa", client: "Client name", ratio: "9/16", video: "assets/reels/shiv-kailasa.mp4", poster: "assets/reels/shiv-kailasa.jpg", instagram: "https://www.instagram.com/reel/DeWP2PvyLr4/?hvrq=Mm5odjZlNnJnYjMx" },
+    { title: "The Nest", client: "Client name", ratio: "9/16", video: "assets/reels/the-nest.mp4", poster: "assets/reels/the-nest.jpg", instagram: "https://www.instagram.com/reel/DfMJFBOOWUs/?jplx=MWU4eTlkYjJvcGJpbQ==" },
+    { title: "Design-edge", client: "Client name", ratio: "9/16", video: "assets/reels/design-edge.mp4", poster: "assets/reels/design-edge.jpg",  }
 
   ],
   /* FAQ. Review every answer so it matches how you really work (pricing, timelines, reporting, contracts).

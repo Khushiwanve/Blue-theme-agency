@@ -15,7 +15,7 @@
 
   grid.innerHTML = D.reels.slice(0, limit).map(function (r, i) {
     var bg = r.poster ? "background:url(" + r.poster + ") center/cover" : "background:linear-gradient(160deg," + D.tints[i % 4] + ",#013A63)";
-    var video = r.video ? '<video muted loop playsinline preload="none"' + (r.poster ? ' poster="' + r.poster + '"' : "") + ' src="' + r.video + '"></video>' : "";
+    var video = r.video ? '<video muted loop playsinline preload="none"' + (r.poster ? ' poster="' + r.poster + '"' : "") + ' data-src="' + r.video + '"></video>' : "";
     var sound = r.video ? '<button class="snd" type="button" aria-pressed="false" aria-label="Turn sound on for ' + r.title + '">' + SOUND + "</button>" : "";
     var stats = (r.likes || r.views) ? '<div class="st">' + (r.likes ? "<span>" + HEART + r.likes + "</span>" : "") + (r.views ? "<span>" + PLAY + r.views + "</span>" : "") + "</div>" : "";
     return '<div class="reel" style="--r:' + (r.ratio || "9/16") + '">' +
@@ -70,10 +70,14 @@
     b.setAttribute("aria-label", (on ? "Turn sound off for " : "Turn sound on for ") + b.parentNode.querySelector("b").textContent);
   }
 
+  /* the video file is fetched only when its card is close to the screen (never on page load) */
+  function load(v) { if (v.dataset.src) { v.src = v.dataset.src; v.removeAttribute("data-src"); } }
+
   /* sound on/off: only one reel has sound at a time */
   grid.addEventListener("click", function (e) {
     var b = e.target.closest(".snd"); if (!b) return;
     var v = b.parentNode.querySelector("video"); if (!v) return;
+    load(v);
     if (v.muted) {
       RV.$$("video", grid).forEach(function (o) { if (o !== v) { o.muted = true; setBtn(o.parentNode.querySelector(".snd"), false); } });
       v.muted = false;
@@ -84,14 +88,20 @@
     }
   });
 
-  /* preview videos play only while on screen, and not at all with reduced motion */
+  /* preview videos: fetched when near the screen, played only while mostly on screen.
+     Skipped on Save-Data / very slow connections (poster image stays, tapping still opens Instagram). */
   var vids = RV.$$("video", grid);
-  if (vids.length && !RV.reduce) {
+  var cn = navigator.connection || {};
+  var lite = cn.saveData || /(^|-)2g$/.test(cn.effectiveType || "");
+  if (vids.length && !RV.reduce && !lite) {
+    var pre = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { load(e.target); pre.unobserve(e.target); } });
+    }, { rootMargin: "200px 0px" });
     var io = new IntersectionObserver(function (es) {
       es.forEach(function (e) {
-        if (e.isIntersecting) { var p = e.target.play(); if (p && p.catch) p.catch(function () {}); } else e.target.pause();
+        if (e.isIntersecting) { load(e.target); var p = e.target.play(); if (p && p.catch) p.catch(function () {}); } else e.target.pause();
       });
     }, { threshold: 0.5 });
-    vids.forEach(function (v) { io.observe(v); });
+    vids.forEach(function (v) { pre.observe(v); io.observe(v); });
   }
 })();
