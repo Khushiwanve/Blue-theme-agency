@@ -439,5 +439,17 @@ body:has(.hero) .hero .tag,body:has(.hero) #main>section.panel:not(.dark):not(.b
   .hero-marquee{background:rgba(255,255,255,.8)}
   .cr .in{background:rgba(20,34,60,.55)}
   .rv{filter:none}
-  body::after{display:none}
+}
+
+/* ===== phones: lighter white haze over the river (so the water stays deep teal, not milky) =====
+   Lower the three alpha numbers .34 / .14 / .46 for even less white, raise them if text gets hard to read. */
+@media (max-width:900px){
+  #main>section.panel:not(.dark):not(.band):before{
+    background:radial-gradient(ellipse 95% 40% at 30% 12%,rgba(234,245,250,.34),rgba(234,245,250,.14) 60%,transparent 90%)!important}
+}
+@media (max-width:700px){
+  body:has(.hero) .hero .tag,body:has(.hero) .hero p,body:has(.hero) .band p,
+  body:has(.hero) #main>section.panel:not(.dark):not(.band)>p,
+  body:has(.hero) #main>section.panel:not(.dark):not(.band)>.tag{
+    background:rgba(234,245,250,.46);box-shadow:0 0 0 .35rem rgba(234,245,250,.46)}
 }
