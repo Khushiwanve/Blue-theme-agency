@@ -165,9 +165,9 @@ body{font-weight:400;letter-spacing:.005em}
 .w{padding-right:.16em;margin-right:-.16em}
 
 /* ===== v6: light version of the same texture (grain) behind the river + header; bigger nav type ===== */
-:root{--light-tex:url("../assets/textures/light-grain.png")}
+:root{--light-tex:url("../assets/textures/light-grain.webp")}
 body::after{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background-image:var(--light-tex);background-size:500px auto;background-repeat:repeat;opacity:.8}
-nav,nav.s{background-image:url("../assets/textures/light-grain-nav.png");background-size:500px auto;background-repeat:repeat}
+nav,nav.s{background-image:url("../assets/textures/light-grain-nav.webp");background-size:500px auto;background-repeat:repeat}
 .links{gap:2rem}
 .links a{font-size:.88rem;letter-spacing:.16em}
 .nc{font-size:1rem}
